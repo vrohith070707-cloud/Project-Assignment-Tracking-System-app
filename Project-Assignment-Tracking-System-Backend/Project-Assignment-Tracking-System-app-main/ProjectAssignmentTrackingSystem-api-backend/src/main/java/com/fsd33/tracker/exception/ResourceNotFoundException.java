@@ -1,0 +1,7 @@
+package com.fsd33.tracker.exception;
+
+public class ResourceNotFoundException extends RuntimeException {
+    public ResourceNotFoundException(String message) {
+        super(message);
+    }
+}
