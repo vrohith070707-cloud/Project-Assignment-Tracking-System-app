@@ -1,0 +1,5 @@
+package com.fsd33.assignment.controller;
+import java.util.*;import com.fsd33.assignment.model.*;import com.fsd33.assignment.repository.*;import com.fsd33.assignment.service.AssignmentService;import org.springframework.security.core.Authentication;import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/api/developer") public class DeveloperController {private final AssignmentService assignments;private final ProjectRepository projects;private final UserRepository users;public DeveloperController(AssignmentService a,ProjectRepository p,UserRepository u){assignments=a;projects=p;users=u;}
+ @GetMapping("/assignments") public List<Map<String,Object>> myAssignments(Authentication auth){AppUser me=users.findByEmailIgnoreCase(auth.getName()).orElseThrow();return assignments.forDeveloper(me.getId()).stream().map(a->{Map<String,Object> row=new LinkedHashMap<>();row.put("assignment",a);row.put("project",projects.findById(a.getProjectId()).orElse(null));return row;}).toList();}
+}

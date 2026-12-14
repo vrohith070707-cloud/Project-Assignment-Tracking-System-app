@@ -1,0 +1,5 @@
+1) Start MongoDB.
+2) Open this folder in VS Code.
+3) In PowerShell run: mvn spring-boot:run
+4) Backend runs at http://localhost:8080
+See README.md for environment variables and API endpoints.
