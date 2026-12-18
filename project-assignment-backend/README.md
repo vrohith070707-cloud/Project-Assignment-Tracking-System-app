@@ -55,3 +55,9 @@ Render supplies `PORT` automatically. Do not paste JWT secrets into chat or comm
 
 After deployment, open `https://YOUR-RENDER-SERVICE.onrender.com/swagger-ui/index.html`.
 The API documentation JSON is at `/v3/api-docs`.
+
+## Live Deployment
+
+Backend service: https://project-assignment-tracking-system-app.onrender.com
+
+Swagger UI: https://project-assignment-tracking-system-app.onrender.com/swagger-ui/index.html
